@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点位详情 · 燕园探索</title>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="style.css?v=11">
+  </head>
+  <body class="page-body">
+    <header class="topbar">
+      <a class="brand" href=".">
+        <span class="brand-mark">燕</span>
+        <span class="brand-text">
+          <strong>燕园探索</strong>
+          <small>PKU Campus Explorer</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href=".">返回地图</a>
+        <a href="archive">资料库</a>
+      <a href="leaderboard">排行榜</a>
+        <a href="stats">统计</a>
+        <a class="btn btn-primary" href="upload">上传点位</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article id="poi-detail" class="detail-card">
+        <p class="muted">正在加载…</p>
+      </article>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="poi.js?v=16"></script>
+  </body>
+</html>

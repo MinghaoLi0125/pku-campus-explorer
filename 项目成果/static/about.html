@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 · 燕园探索</title>
+    <link rel="stylesheet" href="style.css?v=11">
+  </head>
+  <body class="page-body">
+    <header class="topbar">
+      <a class="brand" href=".">
+        <span class="brand-mark">燕</span>
+        <span class="brand-text"><strong>燕园探索</strong><small>PKU Campus Explorer</small></span>
+      </a>
+      <nav class="nav">
+        <a href=".">地图</a>
+        <a href="archive">资料库</a>
+      <a href="leaderboard">排行榜</a>
+        <a href="stats">统计</a>
+        <a class="btn btn-primary" href="upload">上传点位</a>
+      </nav>
+    </header>
+
+    <main class="page prose">
+      <div class="page-head">
+        <div>
+          <h1>关于燕园探索</h1>
+          <p>一张由同学共同补充的北大校园细粒度地图。</p>
+        </div>
+      </div>
+
+      <section class="page-card" style="padding:24px">
+        <h2>它解决什么问题</h2>
+        <p>
+        高德、百度、OSM 能告诉你教学楼和道路在哪，但不会告诉你：
+        哪块石头是圆明园遗物、哪棵树有编号铭牌、哪个自习点插座多。
+        这些信息通常只存在于铭牌、校史资料和口口相传里。
+        燕园探索把它们放到一张地图上，允许任何拿到链接的同学补充。
+      </p>
+
+        <h2>四类点位</h2>
+        <ul>
+          <li><strong>文物 / 历史建筑</strong>：石雕、石碑、雕像、老建筑、园林遗址。</li>
+          <li><strong>古树 / 名木 / 花卉</strong>：有编号、铭牌、树种和树龄信息的树，以及校园里值得记录的花卉。</li>
+          <li><strong>动物</strong>：校园里观察到的鸟类、松鼠、昆虫等，记录物种、数量和行为。</li>
+          <li><strong>生活便利</strong>：自习点、图书馆、食堂、打印、饮水、超市、体育馆等；详情页可跳转北大树洞搜索，并自动复制点位名。</li>
+        </ul>
+
+        <h2>AI 做了什么</h2>
+        <p>
+        上传照片时，浏览器会在本地运行 MobileCLIP S0 的视觉编码器（未量化版，约 45MB），
+        再与预计算的“37 种校园常见植物 + 29 种校园常见动物”文本向量做余弦匹配。
+        古树/花卉给 top-5 植物物种，动物给 top-5 动物物种；其他类别不显示 AI。
+        模型只在你点击“AI 识别”时下载并缓存，图片不会离开浏览器；
+        识别结果只是建议，最终由你确认。
+      </p>
+      <p>
+        古树/名木还可以上传铭牌照片（拍照/相册）：浏览器用 ZXing 解码二维码，
+        并用 PaddleOCR v5 在本地识别铭牌文字，自动填入编号、树种、年代/树龄。
+        对校园域名链接自动读取页面标题与描述，铭牌照片作为第二张图保存。
+      </p>
+      </p>
+
+        <h2>资料库与视频</h2>
+        <p>
+        “燕园资料库”收录了 83 条资料（文物档案、未名湖区景点介绍、讲解词）与 31 张封面图，可搜索、阅读全文，
+        能与地图点位对应的条目会自动关联；用户点位名称/简介命中资料库关键词时，也会出现资料库跳转。动物点位还可以上传 ≤5MB 的短视频，
+        记录校园里的鸟类、松鼠等观察片段。
+      </p>
+
+        <h2>数据与隐私</h2>
+        <ul>
+          <li>点位坐标的种子数据来自 OpenStreetMap / Photon，并标注是否已核实。</li>
+          <li>用户上传的图片会在浏览器端压缩、剥离 EXIF，再分块存入 Deno KV。</li>
+          <li>不要求注册，不收集真实姓名；昵称和随机 uid 存在签名 cookie 里。</li>
+          <li>没有审核队列：上传即公开。发现不合适内容可通过管理员清理。</li>
+        </ul>
+
+        <h2>已知限制</h2>
+        <ul>
+          <li>没有密码，昵称可重名；换浏览器/清 cookie 会被视为新用户，排行榜可被刷。</li>
+          <li>AI 对相似物种、逆光等情况可能判断错误；首次需下载约 45MB 视觉模型。</li>
+          <li>铭牌 OCR 首次需下载约 21MB 模型；对模糊/反光照片可能需要重拍。</li>
+          <li>铭牌二维码自动读取支持 pku.edu.cn、bjyl.gov.cn 域名；其他链接需要手动打开。</li>
+          <li>视频限制 ≤5MB，不支持转码、长视频或拖动进度条。</li>
+          <li>免费托管有存储和流量上限，图片会压缩，不保存原始大图。</li>
+          <li>这是一个课程项目原型，不是学校官方产品。</li>
+        </ul>
+
+        <p style="margin-top:26px"><a class="btn btn-ghost" href=".">回到地图</a></p>
+      </section>
+    </main>
+  </body>
+</html>

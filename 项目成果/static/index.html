@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>燕园探索 · PKU Campus Explorer</title>
+    <meta name="description" content="北大校园文物、古树花卉、动物与生活便利地图，拍照上传，AI 辅助识别。">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="style.css?v=11">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href=".">
+        <span class="brand-mark">燕</span>
+        <span class="brand-text">
+          <strong>燕园探索</strong>
+          <small>PKU Campus Explorer</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="搜索点位、标签，如：博雅塔 / 石雕 / 自习"
+          autocomplete="off">
+        <span class="search-hint">/</span>
+      </div>
+
+      <nav class="nav">
+        <a href="archive">资料库</a>
+      <a href="leaderboard">排行榜</a>
+        <a href="stats">统计</a>
+        <a href="about">关于</a>
+        <a class="btn btn-primary" href="upload">上传点位</a>
+      </nav>
+    </header>
+
+    <div class="filterbar">
+      <div class="chips" id="chips">
+        <button class="chip is-active" data-cat="all">全部 <span id="count-all">0</span></button>
+        <button class="chip"
+          data-cat="relic">文物 / 历史建筑 <span id="count-relic">0</span></button>
+        <button class="chip" data-cat="tree">古树 / 名木 / 花卉 <span id="count-tree">0</span></button>
+        <button class="chip" data-cat="animal">动物 <span id="count-animal">0</span></button>
+        <button class="chip" data-cat="place">生活便利 <span id="count-place">0</span></button>
+      </div>
+      <div class="filter-actions">
+        <a class="btn btn-ghost archive-filter-link" href="archive">资料库</a>
+        <button class="btn btn-ghost" id="locate-btn" title="定位到我的位置">我的位置</button>
+        <span class="muted" id="result-count"></span>
+      </div>
+    </div>
+
+    <main class="map-shell">
+      <div id="map" aria-label="校园探索地图"></div>
+
+      <aside class="panel" id="panel" aria-live="polite">
+        <button class="panel-close" id="panel-close" aria-label="关闭">×</button>
+        <div id="panel-body">
+          <p class="muted">点击地图上的点位查看详情。</p>
+        </div>
+      </aside>
+
+      <div class="legend">
+        <span><i class="dot relic"></i>文物 / 历史建筑</span>
+        <span><i class="dot tree"></i>古树 / 名木 / 花卉</span>
+        <span><i class="dot animal"></i>动物</span>
+        <span><i class="dot place"></i>生活便利</span>
+      </div>
+    </main>
+
+    <dialog id="nickname-dialog" class="modal">
+      <form method="dialog" id="nickname-form">
+        <h2>给自己起个昵称</h2>
+        <p class="muted">用于展示你的贡献。不需要注册，换浏览器会被视为新用户。</p>
+        <input id="nickname-input" name="nickname" maxlength="20" required
+          placeholder="例如：未名湖边的猫">
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">进入地图</button>
+        </div>
+        <p class="form-error" id="nickname-error"></p>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>

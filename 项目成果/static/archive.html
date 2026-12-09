@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>燕园资料库 · 燕园探索</title>
+  <meta name="description" content="燕园资料库：83 条资料（文物档案 + 未名湖区景点介绍 + 讲解词），可搜索、可关联地图点位。">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="page-body">
+  <header class="topbar">
+    <a class="brand" href=".">
+      <span class="brand-mark">燕</span>
+      <span class="brand-text"><strong>燕园探索</strong><small>PKU Campus Explorer</small></span>
+    </a>
+    <nav class="nav">
+      <a href=".">地图</a>
+      <a href="leaderboard">排行榜</a>
+      <a href="stats">统计</a>
+      <a href="about">关于</a>
+      <a class="btn btn-primary" href="upload">上传点位</a>
+    </nav>
+  </header>
+
+  <main class="page archive-page">
+    <section class="archive-hero">
+      <div>
+        <h1>燕园资料库</h1>
+        <p>
+          <span id="archive-count">83</span> 条燕园资料：文物档案、未名湖区景点介绍、讲解词。
+          可搜索、可阅读全文；能对上地图的点位会显示“地图点位”入口。
+        </p>
+        <p class="archive-source">
+          文字与图片来自用户提供的《燕园文物》资料库、未名湖区景点介绍与讲解词，仅用于课程展示；版权归原作者/拍摄者。
+        </p>
+      </div>
+      <div class="archive-hero-mark">文</div>
+    </section>
+
+    <section class="archive-tools">
+      <input id="archive-search" type="search" placeholder="搜索文物名称、地点、故事，如：博雅塔 / 未名湖 / 圆明园">
+      <div class="archive-areas" id="archive-areas"></div>
+    </section>
+
+    <p class="muted archive-result" id="archive-result"></p>
+    <section class="archive-grid" id="archive-grid"></section>
+    <p class="empty" id="archive-empty" hidden>没有匹配的条目。</p>
+  </main>
+
+  <dialog class="archive-dialog" id="entry-dialog">
+    <form method="dialog" class="archive-dialog-close">
+      <button class="panel-close" aria-label="关闭">×</button>
+    </form>
+    <div id="entry-body"></div>
+  </dialog>
+
+  <script src="archive.js?v=4"></script>
+</body>
+</html>

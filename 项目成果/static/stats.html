@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>统计 · 燕园探索</title>
+    <link rel="stylesheet" href="style.css?v=11">
+  </head>
+  <body class="page-body">
+    <header class="topbar">
+      <a class="brand" href=".">
+        <span class="brand-mark">燕</span>
+        <span class="brand-text"><strong>燕园探索</strong><small>PKU Campus Explorer</small></span>
+      </a>
+      <nav class="nav">
+        <a href=".">地图</a>
+        <a href="archive">资料库</a>
+      <a href="leaderboard">排行榜</a>
+        <a href="about">关于</a>
+        <a class="btn btn-primary" href="upload">上传点位</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1>探索统计</h1>
+          <p>数据来自地图上已公开的点位与照片。</p>
+        </div>
+      </div>
+      <div class="stat-grid" id="stat-grid"></div>
+      <section class="page-card" style="margin-top:16px">
+        <h2>最近上传</h2>
+        <div id="recent">
+          <p class="empty">正在加载…</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="stats.js?v=5"></script>
+  </body>
+</html>

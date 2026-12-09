@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上传点位 · 燕园探索</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="page-body">
+  <header class="topbar">
+    <a class="brand" href=".">
+      <span class="brand-mark">燕</span>
+      <span class="brand-text"><strong>燕园探索</strong><small>PKU Campus Explorer</small></span>
+    </a>
+    <nav class="nav">
+      <a href=".">地图</a>
+      <a href="archive">资料库</a>
+      <a href="leaderboard">排行榜</a>
+      <a href="stats">统计</a>
+      <a href="about">关于</a>
+    </nav>
+  </header>
+
+  <main class="page upload-page">
+    <div class="page-head">
+      <div>
+        <h1 id="page-title">上传点位</h1>
+        <p>拍照 → 压缩 → 地图定位 → 提交，立即公开。</p>
+      </div>
+    </div>
+
+    <div class="mode-banner" id="mode-banner" hidden>
+      正在为 <strong id="mode-name"></strong> 补充照片
+    </div>
+
+    <div class="upload-grid">
+      <section class="page-card upload-form">
+        <div id="new-fields">
+          <label class="field">
+            <span>类别</span>
+            <select id="cat">
+              <option value="relic">文物 / 历史建筑</option>
+              <option value="tree">古树 / 名木 / 花卉</option>
+              <option value="animal">动物</option>
+              <option value="place">生活便利</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>照片</span>
+          <div class="dropzone" id="dropzone">
+            <div class="photo-actions">
+              <button class="btn btn-ghost" type="button" id="camera-btn">拍照</button>
+              <button class="btn btn-ghost" type="button" id="album-btn">从相册选择</button>
+            </div>
+            <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+            <input id="album-input" type="file" accept="image/*" hidden>
+            <div class="dropzone-inner">
+              <strong id="dropzone-title">拍照或从相册选择</strong>
+              <small class="muted" id="dropzone-hint">会自动压缩并剥离 EXIF；单张上限约 1.2MB</small>
+            </div>
+            <img id="photo-preview" alt="预览" hidden>
+          </div>
+          <label class="gps-option" id="gps-option" hidden>
+            <input type="checkbox" id="use-gps">
+            <span>使用照片中的位置 <span id="gps-coords" class="muted"></span></span>
+          </label>
+          <p class="gps-note muted" id="gps-note" hidden></p>
+        </div>
+
+        <div class="ai-box" id="ai-box">
+          <div class="ai-row">
+            <button class="btn btn-ghost" id="ai-btn" type="button" disabled>AI 识别</button>
+            <span class="muted" id="ai-hint">AI 物种识别：首次下载约 45MB 模型，建议 WiFi</span>
+          </div>
+          <div class="ai-results" id="ai-results" hidden></div>
+        </div>
+
+        <div class="field" id="video-field" hidden>
+          <span>短视频（动物，可选）</span>
+          <div class="video-picker">
+            <input id="video-input" type="file" accept="video/*" hidden>
+            <button class="btn btn-ghost" id="video-btn" type="button">选择短视频</button>
+            <span class="muted" id="video-hint">≤5MB，建议 10–20 秒；不上传也可以</span>
+          </div>
+          <video id="video-preview" controls playsinline preload="metadata" hidden></video>
+        </div>
+
+        <div class="field" id="plaque-field" hidden>
+          <span>铭牌照片（古树，可选，自动扫二维码）</span>
+          <div class="video-picker">
+            <input id="plaque-camera-input" type="file" accept="image/*" capture="environment" hidden>
+            <input id="plaque-album-input" type="file" accept="image/*" hidden>
+            <button class="btn btn-ghost" id="plaque-camera-btn" type="button">拍照</button>
+            <button class="btn btn-ghost" id="plaque-album-btn" type="button">从相册选择</button>
+            <span id="plaque-hint" class="muted">会自动识别二维码并读取信息</span>
+          </div>
+          <img id="plaque-preview" alt="铭牌预览" hidden>
+          <div class="qr-result" id="qr-result" hidden></div>
+          <div class="ocr-result" id="ocr-result" hidden></div>
+        </div>
+
+        <div id="new-fields-2">
+          <label class="field">
+            <span>名称</span>
+            <input id="name" maxlength="40" placeholder="例如：翻尾石鱼 / 二教三层靠窗自习位">
+          </label>
+          <label class="field">
+            <span>简介</span>
+            <textarea id="desc" maxlength="1000" rows="3" placeholder="它是什么、为什么值得一看/一用"></textarea>
+          </label>
+          <label class="field">
+            <span>标签</span>
+            <input id="tags" maxlength="200" placeholder="用逗号分隔，例如：石雕, 圆明园遗物">
+          </label>
+          <div class="field">
+            <span>补充信息</span>
+            <div id="meta-fields" class="meta-fields"></div>
+          </div>
+        </div>
+
+        <div class="location-row">
+          <div>
+            <div class="field-label">位置</div>
+            <div id="coords" class="muted">在右侧地图点选，或使用我的位置</div>
+          </div>
+          <button class="btn btn-ghost" id="locate-btn" type="button">使用我的位置</button>
+        </div>
+
+        <div class="submit-row">
+          <button class="btn btn-primary" id="submit-btn" type="button">提交并公开</button>
+          <a class="btn btn-ghost" href=".">取消</a>
+        </div>
+        <p class="status-line" id="status"></p>
+      </section>
+
+      <section class="page-card upload-map-card">
+        <div id="pick-map"></div>
+        <p class="muted pick-hint">点击地图选择位置；拖动 marker 可微调。</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="nickname-dialog" class="modal">
+    <form method="dialog" id="nickname-form">
+      <h2>先给自己起个昵称</h2>
+      <p class="muted">上传需要昵称来记录贡献，不需要注册。</p>
+      <input id="nickname-input" name="nickname" maxlength="20" required placeholder="例如：未名湖边的猫">
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">保存昵称</button>
+      </div>
+      <p class="form-error" id="nickname-error"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/exifr/exifr.umd.js"></script>
+  <script src="vendor/zxing/index.min.js"></script>
+  <script src="ocr.js?v=2"></script>
+  <script src="vendor/ort/ort.min.js"></script>
+  <script src="clip.js?v=4"></script>
+  <script src="upload.js?v=16"></script>
+</body>
+</html>

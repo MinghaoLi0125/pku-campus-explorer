@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理 · 燕园探索</title>
+    <link rel="stylesheet" href="style.css?v=11">
+  </head>
+  <body class="page-body">
+    <header class="topbar">
+      <a class="brand" href=".">
+        <span class="brand-mark">燕</span>
+        <span class="brand-text"><strong>燕园探索</strong><small>PKU Campus Explorer</small></span>
+      </a>
+      <nav class="nav">
+        <a href=".">地图</a>
+        <a href="archive">资料库</a>
+      <a href="leaderboard">排行榜</a>
+        <a href="stats">统计</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1>管理</h1>
+          <p>用于事后清理不合适内容。没有审核队列，上传即公开。</p>
+        </div>
+      </div>
+
+      <section class="page-card">
+        <label class="field">
+          <span>管理密钥（只存在本机 localStorage）</span>
+          <input id="admin-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off">
+        </label>
+        <button class="btn btn-primary" id="load-btn">加载点位</button>
+        <div id="admin-list" style="margin-top:16px"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="admin.js?v=5"></script>
+  </body>
+</html>
